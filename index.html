@@ -300,7 +300,7 @@ tailwind.config = {
         <li><a href="#about" class="hover:text-navy-900 transition">교회 소개</a></li>
         <li><a href="#live" class="hover:text-navy-900 transition flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></span> 라이브 예배</a></li>
         <li><a href="#board" class="hover:text-navy-900 transition">교회 소식</a></li>
-        <li><a href="#sermons" class="hover:text-navy-900 transition">최근 말씀</a></li>
+        <li><a href="#sermons" class="hover:text-navy-900 transition">짧은 영상</a></li>
         <li><a href="#gallery-section" class="hover:text-navy-900 transition">갤러리</a></li>
         <li><a href="#visit" class="hover:text-navy-900 transition">첫 방문 안내</a></li>
         <li><a href="#giving" class="hover:text-navy-900 transition">온라인 헌금</a></li>
@@ -333,7 +333,7 @@ tailwind.config = {
       <li><a href="#about" class="block py-2.5 border-b border-white/10">교회 소개</a></li>
       <li><a href="#live" class="flex items-center gap-3 py-2.5 border-b border-white/10"><span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span> 라이브 예배</a></li>
       <li><a href="#board" class="block py-2.5 border-b border-white/10">교회 소식</a></li>
-      <li><a href="#sermons" class="block py-2.5 border-b border-white/10">최근 말씀</a></li>
+      <li><a href="#sermons" class="block py-2.5 border-b border-white/10">짧은 영상</a></li>
       <li><a href="#gallery-section" class="block py-2.5 border-b border-white/10">갤러리</a></li>
       <li><a href="#visit" class="block py-2.5 border-b border-white/10">첫 방문 안내</a></li>
       <li><a href="#giving" class="block py-2.5 border-b border-white/10">찬양·온라인 헌금</a></li>
@@ -397,9 +397,9 @@ tailwind.config = {
         <span class="text-[11px] text-navy-500">최신 3개 자동 업데이트</span>
       </div>
       <div id="shortsGrid" class="grid grid-cols-3 gap-2 sm:gap-3">
-        <div class="short-card skeleton aspect-[9/16] rounded-xl"></div>
-        <div class="short-card skeleton aspect-[9/16] rounded-xl"></div>
-        <div class="short-card skeleton aspect-[9/16] rounded-xl"></div>
+        <div class="short-card skeleton aspect-video rounded-xl"></div>
+        <div class="short-card skeleton aspect-video rounded-xl"></div>
+        <div class="short-card skeleton aspect-video rounded-xl"></div>
       </div>
 
       <div class="mt-4 p-4 sm:p-5 rounded-2xl bg-amber-50/80 border-2 border-gold-500/80 shadow-md hover:shadow-lg transition-all flex flex-col sm:flex-row items-center justify-between gap-4">
@@ -470,13 +470,13 @@ tailwind.config = {
 <section id="sermons" class="py-8 sm:py-10 bg-[#fafaf7]">
   <div class="max-w-7xl mx-auto px-5 sm:px-8">
     <div class="text-center max-w-2xl mx-auto reveal">
-      <div class="inline-flex items-center gap-2 text-gold-600 text-xs sm:text-sm font-bold uppercase tracking-[0.2em]"><span class="w-6 h-px bg-gold-500"></span> Recent Sermons</div>
-      <h2 class="mt-2 font-serif text-3xl sm:text-4xl text-navy-900 tracking-tight">최근 <span class="text-gold-600">말씀</span></h2>
-      <p class="mt-2 text-navy-700/70 text-xs sm:text-sm">이번 주와 지난 주에 전해진 말씀을 다시 만나보세요.</p>
+      <div class="inline-flex items-center gap-2 text-gold-600 text-xs sm:text-sm font-bold uppercase tracking-[0.2em]"><span class="w-6 h-px bg-gold-500"></span> Shorts</div>
+      <h2 class="mt-2 font-serif text-3xl sm:text-4xl text-navy-900 tracking-tight">짧은 <span class="text-gold-600">영상</span></h2>
+      <p class="mt-2 text-navy-700/70 text-xs sm:text-sm">은혜로운 순간을 1분 안팎의 짧은 영상으로 만나보세요.</p>
     </div>
-    <div id="sermonsGrid" class="mt-5 grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4"></div>
+    <div id="sermonsGrid" class="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-4 max-w-5xl mx-auto"></div>
     <div class="mt-5 text-center">
-      <a href="https://youtube.com/channel/UCHCcttgFDXkLClVeuQxNaMw" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-navy-900 text-sm font-bold border-b-2 border-gold-500 pb-0.5 hover:gap-3 transition-all">유튜브 채널에서 더 많은 말씀 보기 <i class="fa-solid fa-arrow-right text-xs"></i></a>
+      <a href="https://youtube.com/channel/UCHCcttgFDXkLClVeuQxNaMw/shorts" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-navy-900 text-sm font-bold border-b-2 border-gold-500 pb-0.5 hover:gap-3 transition-all">유튜브에서 짧은 영상 더 보기 <i class="fa-solid fa-arrow-right text-xs"></i></a>
     </div>
   </div>
 </section>
@@ -669,7 +669,7 @@ tailwind.config = {
         <a href="https://m.blog.naver.com/knh019100?tab=1" target="_blank" rel="noopener" class="w-7 h-7 rounded-full bg-white/10 hover:bg-green-600 text-white flex items-center justify-center transition text-xs"><i class="fa-solid fa-blog"></i></a>
       </div>
     </div>
-    <div><div class="text-white font-bold text-xs sm:text-sm mb-3">바로가기</div><ul class="space-y-1.5 text-xs"><li><a href="#about" class="hover:text-white">교회 소개</a></li><li><a href="#live" class="hover:text-white">라이브 예배</a></li><li><a href="#board" class="hover:text-white">교회 소식</a></li><li><a href="#sermons" class="hover:text-white">최근 말씀</a></li><li><a href="#gallery-section" class="hover:text-white">갤러리</a></li></ul></div>
+    <div><div class="text-white font-bold text-xs sm:text-sm mb-3">바로가기</div><ul class="space-y-1.5 text-xs"><li><a href="#about" class="hover:text-white">교회 소개</a></li><li><a href="#live" class="hover:text-white">라이브 예배</a></li><li><a href="#board" class="hover:text-white">교회 소식</a></li><li><a href="#sermons" class="hover:text-white">짧은 영상</a></li><li><a href="#gallery-section" class="hover:text-white">갤러리</a></li></ul></div>
     <div><div class="text-white font-bold text-xs sm:text-sm mb-3">참여</div><ul class="space-y-1.5 text-xs"><li><a href="#visit" class="hover:text-white">첫 방문 안내</a></li><li><a href="#giving" class="hover:text-white">찬양·온라인 헌금</a></li><li><a href="#contact" class="hover:text-white">오시는 길</a></li></ul></div>
     <div><div class="text-white font-bold text-xs sm:text-sm mb-3">연락</div><ul class="space-y-1.5 text-xs"><li>경상북도 구미시 금오대로 12길 25 2층</li><li>010-2258-4827</li><li><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="3f5350495a54465408067f515e495a4d115c5052">[email&#160;protected]</a></li></ul></div>
   </div>
@@ -733,7 +733,9 @@ tailwind.config = {
   }
   // ✅ 파일 내용 조회: raw.githubusercontent 우선 → jsDelivr fallback (rate limit 대응)
   async function robustFetchText(path){
-    const urls = [ RAW_FILE(path), CDN_FILE(path) ];
+    // 내 PC 미리보기(localhost)에서는 커밋 전 파일도 보이도록 로컬 파일을 먼저 읽는다.
+    const IS_LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+    const urls = (IS_LOCAL ? [String(path).replace(/^\/+/, '')] : []).concat([ RAW_FILE(path), CDN_FILE(path) ]);
     let lastErr;
     for(const u of urls){
       try{
@@ -1456,6 +1458,66 @@ tailwind.config = {
     `).join('');
   }
 
+  /* ===== data/youtube.json (GitHub Actions 가 30분마다 채널의 '라이브'·'Shorts' 탭에서 만든다) =====
+     예배 영상 = 라이브 방송만, 짧은 영상 = 쇼츠만. 파일을 못 읽으면 예전처럼 RSS 제목으로 나눈다. */
+  const SHORT_TITLE_RE = /#?shorts|숏츠|쇼츠/i;
+  function cleanTitle(t){
+    const s = String(t || '').replace(/#[^\s#]+/g, ' ').replace(/\s+/g, ' ').trim();
+    return s || '구미꿈이있는교회';
+  }
+  async function loadChannelLists(){
+    try{
+      const j = JSON.parse(await robustFetchText('data/youtube.json'));
+      if(j && ((j.lives && j.lives.length) || (j.shorts && j.shorts.length))){
+        return { lives: j.lives || [], shorts: j.shorts || [] };
+      }
+    }catch(_){}
+    const items = await fetchYouTubeItems();
+    const all = items.map(i => ({ id: ytIdFromUrl(i.link || i.guid), title: i.title || '', pubDate: i.pubDate }))
+      .filter(i => i.id);
+    return {
+      lives: all.filter(i => !SHORT_TITLE_RE.test(i.title)),
+      shorts: all.filter(i => SHORT_TITLE_RE.test(i.title))
+    };
+  }
+  function renderLives(list){
+    const grid = document.getElementById('shortsGrid');
+    if (!grid) return;
+    const picks = (list || []).slice(0, 3);
+    if(!picks.length){ renderShorts([]); return; }
+    grid.innerHTML = picks.map(s => `
+      <a href="https://www.youtube.com/watch?v=${s.id}" target="_blank" rel="noopener" class="short-card group relative block bg-black rounded-xl overflow-hidden border border-navy-200/60 shadow-sm hover:border-gold-500/60">
+        <div class="short-wrap">
+          <div class="short-thumb">
+            <img src="https://i.ytimg.com/vi/${s.id}/hqdefault.jpg" alt="${escapeHtml(cleanTitle(s.title))}" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${s.id}/mqdefault.jpg'" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent"></div>
+            <div class="absolute top-2 left-2 inline-flex items-center gap-1 bg-red-600/90 text-white text-[10px] sm:text-[11px] font-bold px-2 py-0.5 rounded">
+              <i class="fa-solid fa-tower-broadcast"></i> ${s.live ? 'LIVE' : '예배'}
+            </div>
+            <div class="absolute inset-0 flex items-center justify-center">
+              <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-red-600 text-white flex items-center justify-center shadow-xl">
+                <i class="fa-solid fa-play text-sm sm:text-base"></i>
+              </span>
+            </div>
+            <div class="absolute bottom-0 inset-x-0 p-1.5 sm:p-2">
+              <div class="text-white text-[10px] font-semibold leading-tight line-clamp-2">${escapeHtml(cleanTitle(s.title))}</div>
+            </div>
+          </div>
+        </div>
+      </a>
+    `).join('');
+  }
+  function renderShortVideos(list){
+    const grid = document.getElementById('sermonsGrid');
+    if (!grid) return;
+    const vids = (list || []).slice(0, 4);
+    if(!vids.length){
+      grid.innerHTML = `<div class="col-span-full p-6 rounded-2xl bg-white border border-navy-100 text-center text-navy-700/70 text-xs sm:text-sm">표시할 짧은 영상이 아직 없습니다.</div>`;
+      return;
+    }
+    grid.innerHTML = vids.map(v => `<a href="https://www.youtube.com/shorts/${v.id}" target="_blank" rel="noopener" class="group block rounded-2xl overflow-hidden bg-black border border-navy-100 hover:border-gold-500/60 hover:shadow-lg hover:-translate-y-0.5 transition"><div class="relative aspect-[9/16] overflow-hidden"><img src="https://i.ytimg.com/vi/${v.id}/oardefault.jpg" alt="${escapeHtml(cleanTitle(v.title))}" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${v.id}/hqdefault.jpg'" class="w-full h-full object-cover group-hover:scale-105 transition duration-500"><div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent"></div><div class="absolute top-2 left-2 inline-flex items-center gap-1 bg-white/90 text-navy-900 text-[10px] font-bold px-2 py-0.5 rounded"><i class="fa-solid fa-bolt text-red-600"></i> Shorts</div><div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition"><span class="w-12 h-12 rounded-full bg-red-600 text-white flex items-center justify-center shadow-xl"><i class="fa-solid fa-play ml-0.5 text-sm"></i></span></div><div class="absolute bottom-0 inset-x-0 p-2 sm:p-3"><div class="text-white font-bold line-clamp-2 text-xs sm:text-sm leading-snug">${escapeHtml(cleanTitle(v.title))}</div></div></div></a>`).join('');
+  }
+
   function renderSermons(items){
     const grid = document.getElementById('sermonsGrid');
     if (!grid) return;
@@ -1705,13 +1767,13 @@ tailwind.config = {
   document.addEventListener('DOMContentLoaded', () => {
     (async () => {
       try{
-        const items = await fetchYouTubeItems();
-        renderShorts(items);
-        renderSermons(items);
+        const lists = await loadChannelLists();
+        renderLives(lists.lives);
+        renderShortVideos(lists.shorts);
       }catch(e){
         console.error('[YT]', e);
         renderShorts([]);
-        renderSermons([]);
+        renderShortVideos([]);
       }
     })();
     const lbPrevBtn = document.getElementById('lbPrev');

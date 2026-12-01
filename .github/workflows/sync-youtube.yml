@@ -1,0 +1,45 @@
+# 유튜브 채널의 게시물·라이브·쇼츠를 홈페이지로 옮긴다 (scripts/sync_youtube.py).
+name: 유튜브 → 홈페이지
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'   # 30분마다 (GitHub 사정으로 몇 분 늦어질 수 있음)
+  workflow_dispatch:          # Actions 화면에서 'Run workflow' 로 바로 실행할 수도 있다
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-youtube
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 이미지 도구 설치
+        run: pip install --quiet pillow
+
+      - name: 유튜브에서 가져오기
+        run: python scripts/sync_youtube.py
+
+      - name: 바뀐 것이 있으면 저장소에 올리기
+        if: always()
+        run: |
+          if [ -z "$(git status --porcelain posts images data)" ]; then
+            echo "바뀐 것 없음"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add posts images data
+          git commit -m "유튜브 게시물·영상 목록 업데이트"
+          git pull --rebase --quiet
+          git push
