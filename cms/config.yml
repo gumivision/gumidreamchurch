@@ -42,7 +42,6 @@ collections:
     format: "frontmatter"
     summary: "{{year}}.{{month}}.{{day}} · {{title}}"
     sortable_fields: ["date", "title"]
-    view_filters: []
     fields:
       - { label: "제목", name: "title", widget: "string" }
       - { label: "사진 (선택)", name: "image", widget: "image", required: false, hint: "소식 맨 위에 크게 보이는 사진입니다." }
