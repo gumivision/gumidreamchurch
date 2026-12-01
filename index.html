@@ -1637,10 +1637,12 @@ tailwind.config = {
           const fm = parseFrontmatter(text);
           const base = path.split('/').pop();
           const title = fm.title || base.replace(/\.md$/, '');
-          const date = fm.date || '';
+          const rawDate = safeDate(fm.date, base);
+          // '2026-11-28T00:17:58+09:00' → '2026.11.28' (한국 시간 기준)
+          const date = rawDate ? new Date(rawDate).toLocaleDateString('ko-KR', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).replace(/\.\s*/g, '.').replace(/\.$/, '') : (fm.date || '');
           const headerImageUrl = fm.image ? toRawImageUrl(fm.image) : '';
           const bodyHtml = mdToHtml(fm.body);
-          return { title, date, bodyHtml, headerImageUrl, rawDate: safeDate(fm.date, base) };
+          return { title, date, bodyHtml, headerImageUrl, rawDate };
         }catch(_){ return null; }
       }));
 
