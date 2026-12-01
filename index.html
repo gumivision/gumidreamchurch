@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" class="t-glowhero t-pill t-cards t-nextglow">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -277,6 +277,56 @@ tailwind.config = {
   @media (prefers-reduced-motion: reduce){
     .menu-hint{ animation:none !important; }
   }
+
+  /* ===== 세련된 템플릿 (DSU 홈페이지와 같은 4가지, 교회의 밝은 톤에 맞춤) =====
+     <html> 의 클래스로 켠다: t-glowhero t-pill t-cards t-nextglow */
+
+  /* 2. 첫 화면: 제목 뒤 빛 번짐 + 강조 글자 금색·장미색 그라데이션 + 숫자 칸 유리 상자 */
+  html.t-glowhero #home > .relative.z-10::before{
+    content:''; position:absolute; left:-4%; top:8%; width:70%; height:80%; z-index:-1; pointer-events:none;
+    background:
+      radial-gradient(closest-side at 30% 40%, rgba(226,189,122,.45), transparent),
+      radial-gradient(closest-side at 65% 65%, rgba(232,140,150,.28), transparent),
+      radial-gradient(closest-side at 20% 85%, rgba(90,122,166,.22), transparent);
+    filter:blur(28px);
+  }
+  html.t-glowhero #home h1 .text-gold-gradient{
+    background:linear-gradient(90deg,#b8863f 0%,#d4a373 40%,#c9707e 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent; -webkit-text-fill-color:transparent;
+  }
+  html.t-glowhero #home .grid.grid-cols-3{
+    padding:1rem 1.25rem; border-radius:18px; background:rgba(255,255,255,.55);
+    border:1px solid rgba(212,163,115,.28); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    box-shadow:0 0 0 1px rgba(255,255,255,.4) inset, 0 18px 40px -20px rgba(184,134,63,.45);
+  }
+
+  /* 3. 알약 모양 버튼 */
+  html.t-pill main a.inline-flex.rounded-xl, html.t-pill main a.rounded-xl.justify-center,
+  html.t-pill main button.rounded-xl, html.t-pill main button.rounded-lg,
+  html.t-pill main a.inline-flex.rounded-lg, html.t-pill #contact a.rounded-lg{ border-radius:9999px !important; }
+
+  /* 4. 둥근 카드 + 살짝 떠오르기 */
+  html.t-cards #about .grid.grid-cols-3 > div,
+  html.t-cards #contact .bg-white.rounded-2xl{
+    border-radius:18px; transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  }
+  html.t-cards #about .grid.grid-cols-3 > div:hover,
+  html.t-cards #contact .bg-white.rounded-2xl:hover{
+    transform:translateY(-3px); border-color:rgba(212,163,115,.7);
+    box-shadow:0 16px 32px -18px rgba(11,31,58,.4);
+  }
+
+  /* 5. 헌금 안내(어두운 상자): 빛 번짐 + 둥근 유리 타일 */
+  html.t-nextglow #giving::before{
+    content:''; position:absolute; left:50%; top:45%; width:520px; height:300px; transform:translate(-50%,-50%); pointer-events:none;
+    background:linear-gradient(90deg,#d4a373,#c9707e 55%,#5a7aa6); filter:blur(90px); opacity:.32; border-radius:50%;
+  }
+  html.t-nextglow #giving > .relative{ z-index:1; }
+  html.t-nextglow #giving .bg-white\/5{
+    border-radius:20px; background:rgba(255,255,255,.07); border-color:rgba(255,255,255,.16);
+    backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+  }
+  html.t-nextglow #giving .bg-gradient-to-br{ border-radius:20px; }
 </style>
 </head>
 <body class="bg-[#fafaf7]">
